@@ -1,0 +1,60 @@
+.
+
+---
+
+Unified Field Equation for Post-Divergence Trajectory Synthesis (Quaternion-Enhanced Version)
+
+CC0 1.0 Universal — Public Domain Dedication
+
+---
+
+Total System State
+
+For  t \geq t_d :
+
+S_c(t) = \sum_i \alpha_i \begin{bmatrix} P_d + V_{i,complex}(t) \\ Q_d \otimes Q_{i,complex}(t) \end{bmatrix}
+
+\sum_i \alpha_i = 1, \quad \alpha_i \in [0,1]
+
+Where:
+
+·  P_d  = divergence point position (real)
+·  V_{i,complex}(t)  = complexified translational velocity (unchanged)
+·  Q_d  = orientation quaternion at divergence
+·  Q_{i,complex}(t)  = complexified quaternion for branch  i 
+·  \otimes  = quaternion multiplication
+
+---
+
+1. Complexified Translational Field (Unchanged)
+
+V_{i,complex}(t) = \begin{bmatrix} X_i(t) + j(-Y_i(t)) \\ Y_i(t) + j(-X_i(t)) \\ Z_i(t) + jZ_i(t) \end{bmatrix}
+
+---
+
+2. Complexified Rotational Field (Now in Quaternions)
+
+Let  Q_i(t) = w_i(t) + x_i(t)i + y_i(t)j + z_i(t)k  be a unit quaternion representing the orientation of branch  i .
+
+We complexify each component to encode real orientation + counterfactual rotational perturbations:
+
+Q_{i,complex}(t) = \big(w_i(t) + j\,\Delta w_i(t)\big) + \big(x_i(t) + j\,\Delta x_i(t)\big)i + \big(y_i(t) + j\,\Delta y_i(t)\big)j + \big(z_i(t) + j\,\Delta z_i(t)\big)k
+
+Or in vector form:
+
+Q_{i,complex}(t) = \begin{bmatrix} w_i(t) + j\Delta w_i(t) \\ x_i(t) + j\Delta x_i(t) \\ y_i(t) + j\Delta y_i(t) \\ z_i(t) + j\Delta z_i(t) \end{bmatrix}_{\text{quaternion}}
+
+---
+
+3. Physical & Probabilistic Constraints
+
+· Quaternion unit norm constraint (for real part):
+  w_i^2 + x_i^2 + y_i^2 + z_i^2 = 1
+  (Ensures valid 3D rotation)
+· Real part → measurable orientation
+· Imaginary part → latent rotational alternatives (precession/nutation perturbations)
+· Observable state =  \text{Re}(S_c(t)) 
+· Latent potential =  \text{Im}(S_c(t)) 
+
+---
+
